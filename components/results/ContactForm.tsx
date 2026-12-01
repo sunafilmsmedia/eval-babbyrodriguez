@@ -73,21 +73,11 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
       // (newsletter consentie explicitement).
       const leadType =
         gated || verdict !== "defavorable" ? "evaluation" : "market_info";
-      const res = await fetch("/api/lead", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          firstName: firstName.trim(),
-          lastName: lastName.trim(),
-          email: email.trim(),
-          phone: phone.trim() || undefined,
-          consent,
-          answers,
-          leadType,
-          ...getFbData(),
-        }),
-      });
-      const data = await res.json();
+      // Même eventId pour le pixel navigateur et la CAPI serveur (dédup Meta).
+      const eventId =
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `lead-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
       // Meta Pixel — Lead standard avec Advanced Matching
       trackLeadWithMatching(
@@ -101,8 +91,26 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
           content_category: "real_estate_evaluation",
           verdict,
           currency: "CAD",
-        }
+        },
+        eventId
       );
+
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
+          email: email.trim(),
+          phone: phone.trim() || undefined,
+          consent,
+          answers,
+          leadType,
+          ...getFbData(),
+          eventId,
+        }),
+      });
+      const data = await res.json();
 
       trackStep("soumis");
 

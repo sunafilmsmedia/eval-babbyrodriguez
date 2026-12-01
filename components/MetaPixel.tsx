@@ -2,9 +2,9 @@
 
 import Script from "next/script";
 
-// Pixel Meta — à fournir par déploiement via NEXT_PUBLIC_META_PIXEL_ID.
-// Vide = aucun script Meta injecté.
-const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "";
+// Pixel Meta « Pixel de Babby » (1163382496627764) par défaut ;
+// NEXT_PUBLIC_META_PIXEL_ID le remplace s'il est défini dans Vercel.
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID || "1163382496627764";
 
 declare global {
   interface Window {
@@ -69,7 +69,8 @@ export interface AdvancedMatchingInfo {
 // subséquents sur la session — incluant l'event Lead qui suit.
 export function trackLeadWithMatching(
   user: AdvancedMatchingInfo,
-  eventParams?: Record<string, unknown>
+  eventParams?: Record<string, unknown>,
+  eventId?: string
 ) {
   if (typeof window === "undefined" || !window.fbq) return;
 
@@ -80,5 +81,7 @@ export function trackLeadWithMatching(
   if (user.lastName) userData.ln = user.lastName.trim().toLowerCase();
 
   window.fbq("init", PIXEL_ID, userData);
-  window.fbq("track", "Lead", eventParams);
+  // eventID identique à celui envoyé par la CAPI → Meta déduplique.
+  if (eventId) window.fbq("track", "Lead", eventParams ?? {}, { eventID: eventId });
+  else window.fbq("track", "Lead", eventParams);
 }
