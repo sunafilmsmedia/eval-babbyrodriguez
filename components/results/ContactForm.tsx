@@ -35,7 +35,8 @@ function getFbData(): { fbclid?: string; fbc?: string; fbp?: string } {
 }
 
 export default function ContactForm({ answers, verdict, onSubmitted, gated }: Props) {
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [consent, setConsent] = useState(false);
@@ -49,7 +50,8 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
 
   const handleSubmit = async () => {
     setError(null);
-    if (!name.trim()) return setError("Su nombre es obligatorio.");
+    if (!firstName.trim()) return setError("Su nombre es obligatorio.");
+    if (!lastName.trim()) return setError("Su apellido es obligatorio.");
     if (!email.trim()) return setError("Su correo electrónico es obligatorio.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       return setError("Formato de correo electrónico inválido.");
@@ -75,7 +77,8 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(),
+          firstName: firstName.trim(),
+          lastName: lastName.trim(),
           email: email.trim(),
           phone: phone.trim() || undefined,
           consent,
@@ -87,13 +90,12 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
       const data = await res.json();
 
       // Meta Pixel — Lead standard avec Advanced Matching
-      const [firstNameRaw, ...lastParts] = name.trim().split(/\s+/);
       trackLeadWithMatching(
         {
           email: email.trim(),
           phone: phone.trim() || undefined,
-          firstName: firstNameRaw,
-          lastName: lastParts.join(" ") || undefined,
+          firstName: firstName.trim(),
+          lastName: lastName.trim() || undefined,
         },
         {
           content_category: "real_estate_evaluation",
@@ -106,7 +108,7 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
 
       onSubmitted({
         stored: !!data.stored,
-        firstName: firstNameRaw,
+        firstName: firstName.trim(),
       });
     } catch {
       setError("Ocurrió un error. Inténtelo de nuevo en unos segundos.");
@@ -163,14 +165,24 @@ export default function ContactForm({ answers, verdict, onSubmitted, gated }: Pr
           onChange={setEmail}
           placeholder="maria@ejemplo.com"
         />
-        <Field
-          label="Su nombre"
-          required
-          autoComplete="given-name"
-          value={name}
-          onChange={setName}
-          placeholder="María"
-        />
+        <div className="grid grid-cols-2 gap-3">
+          <Field
+            label="Nombre"
+            required
+            autoComplete="given-name"
+            value={firstName}
+            onChange={setFirstName}
+            placeholder="María"
+          />
+          <Field
+            label="Apellido"
+            required
+            autoComplete="family-name"
+            value={lastName}
+            onChange={setLastName}
+            placeholder="Pérez"
+          />
+        </div>
         <Field
           label="Teléfono"
           required

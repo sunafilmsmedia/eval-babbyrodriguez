@@ -9,9 +9,11 @@ Next.js 15 (App Router, TS) · Tailwind v4 · Framer Motion · Leaflet · déplo
 Thème **noir / gris #333333 / blanc**, mobile-first, **tout le contenu visiteur est en
 espagnol** (vouvoiement formel via « usted »).
 
-**Polices demandées (Gotham / Century Gothic) non disponibles sur Google Fonts**
-(polices commerciales) — substituts libres utilisés : Montserrat (Gotham) et Poppins
-(Century Gothic). Voir `app/layout.tsx` et `app/globals.css`.
+**Polices Gotham et Century Gothic** auto-hébergées (fichiers fournis par le client
+dans `public/fonts/gotham` et `public/fonts/century-gothic` — Century Gothic via le
+clone métriquement compatible « SansSerif FLF », la police commerciale elle-même
+n'étant pas distribuable). Chargées via `next/font/local` dans `app/layout.tsx` ;
+piles de secours dans `app/globals.css` (bloc `@theme`).
 
 ## Parcours (machine à états, un seul écran)
 `hero → formulaire (9 questions) → chargement (~2 s, IA) → pré-révélation → résultats`

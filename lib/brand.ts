@@ -71,7 +71,7 @@ export const BRAND: BrandConfig = {
   teamName: "Babby Rodriguez",
 
   region: "la Rive-Sud de Montreal",
-  city: "Longueuil",
+  city: "la Rive-Sud",
 
   map: {
     // Longueuil (Vieux-Longueuil). Ajuste au besoin.
@@ -81,9 +81,9 @@ export const BRAND: BrandConfig = {
 
   hero: {
     chip: "Evaluación personalizada",
-    title: "¿Es el momento adecuado para vender su propiedad en Longueuil?",
+    title: "¿Es el momento adecuado para vender su propiedad en la Rive-Sud?",
     titleHighlight: "momento adecuado",
-    titleSoft: "Longueuil",
+    titleSoft: "Rive-Sud",
     subtitle:
       "Responda alrededor de diez preguntas y reciba un análisis honesto y confidencial de su momento ideal para vender, basado en su plusvalía, su patrimonio y su situación.",
     signature: "Impulsado por IA",

@@ -1,18 +1,25 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Poppins, Instrument_Serif, Montserrat } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
+import localFont from "next/font/local";
 import MetaPixel from "@/components/MetaPixel";
 import Clarity from "@/components/Clarity";
 import { BRAND } from "@/lib/brand";
 import "./globals.css";
 
-// Century Gothic n'est pas disponible sur Google Fonts (police commerciale) —
-// Poppins est le substitut géométrique libre le plus proche.
-const poppins = Poppins({
-  subsets: ["latin"],
+// Century Gothic — fichiers fournis par le client, auto-hébergés depuis
+// public/fonts/century-gothic (voir aussi app/globals.css, bloc @theme).
+const centuryGothic = localFont({
+  src: [
+    { path: "../public/fonts/century-gothic/SansSerifFLF-Regular.otf", weight: "400", style: "normal" },
+    { path: "../public/fonts/century-gothic/SansSerifFLF-Italic.otf", weight: "400", style: "italic" },
+    { path: "../public/fonts/century-gothic/SansSerifFLF-Demibold.otf", weight: "500", style: "normal" },
+    { path: "../public/fonts/century-gothic/SansSerifFLF-Demibold.otf", weight: "600", style: "normal" },
+    { path: "../public/fonts/century-gothic/SansSerifFLF-Bold.otf", weight: "700", style: "normal" },
+    { path: "../public/fonts/century-gothic/SansSerifFLF-BoldItalic.otf", weight: "700", style: "italic" },
+  ],
   variable: "--font-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 const instrumentSerif = Instrument_Serif({
@@ -23,13 +30,16 @@ const instrumentSerif = Instrument_Serif({
   style: ["normal", "italic"],
 });
 
-// Gotham n'est pas disponible sur Google Fonts (police commerciale) —
-// Montserrat est le substitut libre le plus utilisé pour Gotham.
-const montserrat = Montserrat({
-  subsets: ["latin"],
+// Gotham — fichiers fournis par le client, auto-hébergés depuis
+// public/fonts/gotham (voir aussi app/globals.css, bloc @theme).
+const gotham = localFont({
+  src: [
+    { path: "../public/fonts/gotham/Gotham-Bold.ttf", weight: "700", style: "normal" },
+    { path: "../public/fonts/gotham/Gotham-Black.ttf", weight: "800", style: "normal" },
+    { path: "../public/fonts/gotham/Gotham-Ultra.ttf", weight: "900", style: "normal" },
+  ],
   variable: "--font-display",
   display: "swap",
-  weight: ["700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${poppins.variable} ${instrumentSerif.variable} ${montserrat.variable}`}>
+    <html lang="es" className={`${centuryGothic.variable} ${instrumentSerif.variable} ${gotham.variable}`}>
       <body className="min-h-screen antialiased">
         <MetaPixel />
         <Clarity />

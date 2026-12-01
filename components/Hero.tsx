@@ -8,15 +8,18 @@ interface HeroProps {
   onStart: () => void;
 }
 
-// Police douce commune aux segments mis en valeur (serif italique, casse normale).
+// Police douce du segment "soft" (serif italique, casse normale).
 const SOFT = "font-serif italic font-normal normal-case tracking-normal";
+// Police du segment "highlight" — sans-serif (Century Gothic) italique, pour rester
+// dans la même famille que le reste du titre plutôt que le serif accent.
+const HIGHLIGHT_FONT = "font-sans italic font-normal normal-case tracking-normal";
 
 // Rend le titre en enveloppant certains segments dans une police douce :
-//  - `highlight` → or shimmer (rainbow doré)
+//  - `highlight` → shimmer avec une touche de bleu léger
 //  - `soft` → doré doux
 function renderTitle(title: string, highlight?: string, soft?: string) {
   const segs = [
-    highlight ? { text: highlight, className: `${SOFT} ai-shimmer` } : null,
+    highlight ? { text: highlight, className: `${HIGHLIGHT_FONT} ai-shimmer-ice` } : null,
     soft ? { text: soft, className: `${SOFT} text-[var(--color-gold-soft)]` } : null,
   ].filter(Boolean) as { text: string; className: string }[];
 
